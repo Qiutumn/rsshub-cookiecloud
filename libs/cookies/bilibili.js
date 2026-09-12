@@ -7,6 +7,9 @@ export default {
                     "domain": "bilibili.com",
                     "name": "DedeUserID"
                 });
+                if (typeof uid !== 'string' || !/^\d+$/.test(uid)) {
+                    return undefined;
+                }
                 return `BILIBILI_COOKIE_${uid}`;
             }
         }

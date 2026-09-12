@@ -59,9 +59,12 @@ const cloudCookie = async () => {
             if (!cookieCloudItem.domain.includes(query.domain)) {
                 continue;
             }
-            if (typeof query.name === 'string' && cookieCloudItem.name === query.name) {
-                result = cookieCloudItem.value;
-                break;
+            if (typeof query.name === 'string') {
+                if (cookieCloudItem.name === query.name) {
+                    result = cookieCloudItem.value;
+                    break;
+                }
+                continue;
             }
             if (typeof query.name === typeof Array && !(cookieCloudItem.name in query.name)) {
                 continue;
@@ -91,6 +94,9 @@ const cloudCookie = async () => {
             let realKey = key;
             if (query.keyName !== undefined && typeof query.keyName === 'function') {
                 realKey = query.keyName(queryCookie);
+            }
+            if (typeof realKey !== 'string' || realKey.length === 0) {
+                continue;
             }
             if (_envs[realKey] === result) {
                 continue;
